@@ -1,0 +1,25 @@
+# The Java driver
+
+> **This repository mirrors
+> [`drivers/java`](https://github.com/davidsarosi92/nucleus/tree/main/drivers/java)
+> of [nucleus](https://github.com/davidsarosi92/nucleus)**, where the driver
+> is developed and tested beside the server: issues and pull requests go
+> there.  Each commit here is one of nucleus's, named by its
+> `nucleus-commit:` line.
+
+Plain Java 17+, no dependencies (`pom.xml` for Maven users; the classes
+also compile with `javac` alone).
+
+```java
+try (NucleusClient db = NucleusClient.connect(new Config())) {   // 127.0.0.1:20035, nucleus / nucleus
+    db.query("INSERT INTO t VALUES ($1, $2)", 1, new BigDecimal("9.99"));
+    for (var r : db.query("SELECT * FROM t").records()) System.out.println(r);
+    db.transaction(tx -> tx.query("UPDATE t SET n = n + 1"));
+}
+```
+
+Types: `Boolean`, `Long`, `Double`, `BigDecimal`, `String`, `LocalDate`,
+`LocalDateTime` (timestamp), `OffsetDateTime` (timestamptz, UTC),
+`Interval` (and `Duration` as a parameter), `List`, `null`.  Errors are
+`NucleusException` with `code()` (SQLSTATE).  Tests: `NucleusTest` (a plain
+main); example: `examples/java/Quickstart.java`.
