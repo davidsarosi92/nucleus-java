@@ -75,4 +75,4 @@ A sealed table's rows whose key their user holds: `db.presentSubjectKey(subject,
 
 MIT — see [LICENSE](LICENSE).  The database itself is AGPL-3.0-only; a
 program that reaches a nucleus server through this driver is not bound by
-it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/4162379b6e72a343aca9e571f1b81e836c1cd55c/COPYRIGHT)).
+it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/a269fe70d9a9a888937a26d11c7ed3ee7930722b/COPYRIGHT)).
