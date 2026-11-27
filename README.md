@@ -84,8 +84,25 @@ people.updateOne("{\"name\": \"ann\"}", "{\"$inc\": {\"age\": 1}}", true);
 people.deleteMany("{\"age\": {\"$lt\": 18}}");
 ```
 
+## Streams
+
+A stream's entries (`CREATE STREAM`; nucleus DOCS.md §8.43): appended in a
+transaction, numbered by its commit; a consumer group's next batch
+handled exactly once — the work's writes and the group's position
+committed together, a conflict with another consumer run again; a wait
+for the next entry that holds no transaction on the server:
+
+```java
+StreamOf jobs = db.streamOf("jobs");
+jobs.append(Map.of("name", "resize", "image", 42L));
+jobs.process("workers", 100, 30000, entries -> {     // maps, seq first
+    for (var e : entries) db.query("INSERT INTO done VALUES ($1)", e.get("seq"));
+});                                                   // entries processed
+jobs.await(0, 1000);                                  // the newest seq
+```
+
 ## Licence
 
 MIT — see [LICENSE](LICENSE).  The database itself is AGPL-3.0-only; a
 program that reaches a nucleus server through this driver is not bound by
-it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/4ac23d3baedd1dd3b919a2b0ef599d430848f86d/COPYRIGHT)).
+it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/1825cd0bcc12f1a6d93ad81f723d8686b0d07f96/COPYRIGHT)).
