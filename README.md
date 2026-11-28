@@ -101,8 +101,26 @@ jobs.process("workers", 100, 30000, entries -> {     // maps, seq first
 jobs.await(0, 1000);                                  // the newest seq
 ```
 
+## Task queues
+
+A task queue's tasks (`CREATE QUEUE`; nucleus DOCS.md §8.45): added (a
+row), taken under a lease, each done exactly once — the work's writes and
+the task's `FINISH` committed together; a task whose work fails is failed
+into a retry after the backoff or, past its attempts, a dead letter; one
+whose lease ran out while it worked is left to the worker that took it
+again:
+
+```java
+QueueOf jobs = db.queueOf("jobs");
+jobs.add(Map.of("kind", "resize"));             // its id
+jobs.process(10, null, task ->                  // id, attempt, the columns
+        db.query("INSERT INTO thumbnails VALUES ($1)", task.get("id")));
+Map<String, Object> task = jobs.take(1, 60_000).get(0);   // or by hand
+jobs.fail(task, "timeout", null);               // finish(task) / fail(...): "retry" | "dead"
+```
+
 ## Licence
 
 MIT — see [LICENSE](LICENSE).  The database itself is AGPL-3.0-only; a
 program that reaches a nucleus server through this driver is not bound by
-it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/1825cd0bcc12f1a6d93ad81f723d8686b0d07f96/COPYRIGHT)).
+it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/377ee0c80898d4e55a8a55d7ac87ad6f41ec7e6a/COPYRIGHT)).
