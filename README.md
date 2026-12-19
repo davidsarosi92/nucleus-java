@@ -175,4 +175,4 @@ cluster").
 
 MIT — see [LICENSE](LICENSE).  The database itself is AGPL-3.0-only; a
 program that reaches a nucleus server through this driver is not bound by
-it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/665aefad0241d76c26a900f40f6ae984bc8a6fb6/COPYRIGHT)).
+it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/34a1c69a0bd67ea84c7f3ace1f1cdcbcfe33b674/COPYRIGHT)).
