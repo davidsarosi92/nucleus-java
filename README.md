@@ -22,6 +22,8 @@ try (NucleusClient db = NucleusClient.connect(new Config())) {   // 127.0.0.1:20
 }
 ```
 
+> **Changed in 0.4.6.** A cursor (`NucleusClient.cursor`) stopped by another statement on its connection throws when read again; before, it ended as if every row had been read.
+
 Types: `Boolean`, `Short` (smallint), `Integer` (integer), `Long`
 (bigint), `Float` (real), `Double`, `BigDecimal`, `String` (text,
 `char(n)`, enums), `byte[]` (bytea), `LocalDate`, `LocalTime` (time;
@@ -40,7 +42,9 @@ it, or null).  Large results stream (protocol version 6): `try
 (NucleusClient.Cursor rows = db.cursor(1000, sql, params…)) { for (var row
 : rows) … }` reads them as they arrive, the server sending a batch at a
 time and waiting until it is read; closing early (or the next query)
-stops the statement.  Columnar results (protocol version 7): `try
+stops the statement — stopped by the next query, its next `hasNext`
+throws (a JDBC `ResultSet` streamed by a fetch size is read in first
+instead).  Columnar results (protocol version 7): `try
 (NucleusClient.Batches bs = db.batches(65536, sql, params…)) { for (var b :
 bs) b.column("x").ints() … }` — each column a buffer read in place
 (`ints()`, `longs()`, `doubles()`, …; text as `bytes()` and `offset(i)`),
@@ -220,7 +224,7 @@ Android library (Android's `java.sql` lacks parts of it).
 
 ### Spring Boot, Hibernate, JPA
 
-[`org.nucleusdb:nucleus-hibernate`](https://github.com/davidsarosi92/nucleus/blob/1304c5f9d04f0f7f1978f9bfc3c47e7de992f4d5/drivers/hibernate) is Hibernate's dialect
+[`org.nucleusdb:nucleus-hibernate`](https://github.com/davidsarosi92/nucleus/blob/b201412fddb902cc4d8f52492b6de22056a1d4be/drivers/hibernate) is Hibernate's dialect
 for nucleus; with it Hibernate ORM, JPA and Spring Data JPA work on
 nucleus (Spring Boot 3.5 and 4).  Spring Boot needs the driver's class
 named, as it does not know the URL:
@@ -240,4 +244,4 @@ other.
 
 MIT — see [LICENSE](LICENSE).  The database itself is AGPL-3.0-only; a
 program that reaches a nucleus server through this driver is not bound by
-it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/1304c5f9d04f0f7f1978f9bfc3c47e7de992f4d5/COPYRIGHT)).
+it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/b201412fddb902cc4d8f52492b6de22056a1d4be/COPYRIGHT)).
