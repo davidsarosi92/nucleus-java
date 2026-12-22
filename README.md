@@ -198,7 +198,7 @@ The URL: `jdbc:nucleus://host[:port][,host2[:port]…]/database[?key=value&…]`
 the keys (or `Properties` of the same names): `user`, `password`, `token`,
 `tls` (or `ssl`), `tlsCa` (or `sslrootcert`), `tlsVerify`, `tlsCert` and
 `tlsKey`, `target` and `loadBalance` (a cluster, as above), `timeout`
-(seconds to connect), `applicationName`, `timeZone` — the session's zone,
+(milliseconds to connect), `applicationName`, `timeZone` — the session's zone,
 the JVM's by default (`server` keeps the server's).
 
 What it does as pgjdbc does, so that tools written for PostgreSQL's
@@ -220,7 +220,7 @@ Android library (Android's `java.sql` lacks parts of it).
 
 ### Spring Boot, Hibernate, JPA
 
-[`org.nucleusdb:nucleus-hibernate`](https://github.com/davidsarosi92/nucleus/blob/6492609af2457f044d8ba042944243dc738eecde/drivers/hibernate) is Hibernate's dialect
+[`org.nucleusdb:nucleus-hibernate`](https://github.com/davidsarosi92/nucleus/blob/1304c5f9d04f0f7f1978f9bfc3c47e7de992f4d5/drivers/hibernate) is Hibernate's dialect
 for nucleus; with it Hibernate ORM, JPA and Spring Data JPA work on
 nucleus (Spring Boot 3.5 and 4).  Spring Boot needs the driver's class
 named, as it does not know the URL:
@@ -240,4 +240,4 @@ other.
 
 MIT — see [LICENSE](LICENSE).  The database itself is AGPL-3.0-only; a
 program that reaches a nucleus server through this driver is not bound by
-it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/6492609af2457f044d8ba042944243dc738eecde/COPYRIGHT)).
+it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/1304c5f9d04f0f7f1978f9bfc3c47e7de992f4d5/COPYRIGHT)).
