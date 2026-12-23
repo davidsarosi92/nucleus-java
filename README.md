@@ -77,7 +77,10 @@ null from an
 older server), the statement ends with `57014`, and the connection goes on.  JDBC's `Statement.cancel()` does it for that
 `Statement`'s execution (a batch is not cancelled).
 
-> **New in 0.4.8.** `cancelToken()`, and JDBC's `Statement.cancel()`, which threw before.
+A connection over streams of yours has no token unless it can make
+another: `NucleusClient.connect(dialer, config)`.
+
+> **New in 0.4.8.** `cancelToken()`, `connect(dialer, config)`, and JDBC's `Statement.cancel()`, which threw before.
 
 ## Encrypted columns
 
@@ -241,7 +244,7 @@ Android library (Android's `java.sql` lacks parts of it).
 
 ### Spring Boot, Hibernate, JPA
 
-[`org.nucleusdb:nucleus-hibernate`](https://github.com/davidsarosi92/nucleus/blob/2a5e60ba113235be24896a9be6ca6a01870f294d/drivers/hibernate) is Hibernate's dialect
+[`org.nucleusdb:nucleus-hibernate`](https://github.com/davidsarosi92/nucleus/blob/9435ab58631852aeaad671258b63aa076598af42/drivers/hibernate) is Hibernate's dialect
 for nucleus; with it Hibernate ORM, JPA and Spring Data JPA work on
 nucleus (Spring Boot 3.5 and 4).  Spring Boot needs the driver's class
 named, as it does not know the URL:
@@ -261,4 +264,4 @@ other.
 
 MIT — see [LICENSE](LICENSE).  The database itself is AGPL-3.0-only; a
 program that reaches a nucleus server through this driver is not bound by
-it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/2a5e60ba113235be24896a9be6ca6a01870f294d/COPYRIGHT)).
+it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/9435ab58631852aeaad671258b63aa076598af42/COPYRIGHT)).
