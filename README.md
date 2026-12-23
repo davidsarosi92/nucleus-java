@@ -244,7 +244,7 @@ Android library (Android's `java.sql` lacks parts of it).
 
 ### Spring Boot, Hibernate, JPA
 
-[`org.nucleusdb:nucleus-hibernate`](https://github.com/davidsarosi92/nucleus/blob/e2ddc4914c1d38dfc606b2d42bc4b40369a73eb7/drivers/hibernate) is Hibernate's dialect
+[`org.nucleusdb:nucleus-hibernate`](https://github.com/davidsarosi92/nucleus/blob/94f4664664a1d87369a3d0295369706b2e8666b3/drivers/hibernate) is Hibernate's dialect
 for nucleus; with it Hibernate ORM, JPA and Spring Data JPA work on
 nucleus (Spring Boot 3.5 and 4).  Spring Boot needs the driver's class
 named, as it does not know the URL:
@@ -264,4 +264,4 @@ other.
 
 MIT — see [LICENSE](LICENSE).  The database itself is AGPL-3.0-only; a
 program that reaches a nucleus server through this driver is not bound by
-it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/e2ddc4914c1d38dfc606b2d42bc4b40369a73eb7/COPYRIGHT)).
+it (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/94f4664664a1d87369a3d0295369706b2e8666b3/COPYRIGHT)).
